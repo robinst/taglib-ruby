@@ -129,9 +129,11 @@ version of Taglib by setting the `TAGLIB_DIR` environment variable to
 `$PWD/tmp/x86_64-linux/taglib-1.11.1` (it is assumed that taglib headers are
 located at `$TAGLIB_DIR/include` and taglib libraries at `$TAGLIB_DIR/lib`).
 
-To do everything in one command:
+If PLATFORM is not set, the rake tasks will use RUBY_PLATFORM.
 
-    PLATFORM=x86_64-linux TAGLIB_VERSION=1.11.1 TAGLIB_DIR=$PWD/tmp/x86_64-linux/taglib-1.11.1 rake vendor compile test
+For convenience you can use the tasks/with-local-taglib script:
+
+    tasks/with-local-taglib 1.11.1 rake vendor compile test
 
 ### Workflow
 

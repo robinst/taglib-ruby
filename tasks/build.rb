@@ -3,7 +3,7 @@
 class Build
   class << self
     def plat
-      ENV['PLATFORM'] || 'i386-mingw32'
+      ENV['PLATFORM'] || RUBY_PLATFORM
     end
 
     def version

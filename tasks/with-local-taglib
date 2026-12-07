@@ -1,0 +1,11 @@
+#!/bin/sh
+if [ $# -lt 2 ]
+then
+  echo "Usage: ${0##*/} TAGLIB_VERSION CMD [ARGS...]"
+  exit 1
+fi
+export TAGLIB_VERSION=$1
+shift
+export TAGLIB_DIR=$(ruby -Itasks -rbuild -e 'puts Build.install_dir')
+echo "TAGLIB_DIR=$TAGLIB_DIR"
+exec "$@"
