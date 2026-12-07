@@ -48,6 +48,9 @@
 %}
 %header %{
   static void free_taglib_mpeg_file(void *ptr) {
+    if (!ptr) {
+      return;
+    }
     TagLib::MPEG::File *file = (TagLib::MPEG::File *) ptr;
 
     TagLib::Tag *tag = file->tag();
