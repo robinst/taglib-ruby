@@ -51,6 +51,9 @@ namespace TagLib {
 %}
 %header %{
   static void free_taglib_riff_aiff_file(void *ptr) {
+    if (!ptr) {
+      return;
+    }
     TagLib::RIFF::AIFF::File *file = (TagLib::RIFF::AIFF::File *) ptr;
 
     TagLib::ID3v2::Tag *id3v2tag = file->tag();
