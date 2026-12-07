@@ -111,9 +111,7 @@ namespace TagLib {
 %include <taglib/mp4item.h>
 
 namespace TagLib {
-  namespace MP4 {
-    %template(ItemMap) ::TagLib::Map<String, Item>;
-  }
+  %template(ItemMap) Map<String, MP4::Item>;
 }
 
 %ignore TagLib::MP4::Tag::itemListMap; // Deprecated.
@@ -152,6 +150,10 @@ namespace TagLib {
 %}
 %header %{
   static void free_taglib_mp4_file(void *ptr) {
+    if (!ptr) {
+      return;
+    }
+
     TagLib::MP4::File *file = (TagLib::MP4::File *) ptr;
 
     TagLib::MP4::Tag *tag = file->tag();

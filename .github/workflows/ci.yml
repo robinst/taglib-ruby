@@ -25,7 +25,7 @@ jobs:
       MAKEFLAGS: -j2
       PLATFORM: x86_64-linux
       TAGLIB_VERSION: 2.0.1
-      SWIG_DIR: .swig-v4.1.1
+      SWIG_DIR: .swig-v4.5.1
 
     steps:
       - uses: actions/checkout@v2
@@ -34,18 +34,18 @@ jobs:
         with:
           ruby-version: ${{ matrix.ruby }}
 
-      - name: Cache SWIG v4.1.1
+      - name: Cache SWIG v4.5.1
         id: cache-swig
         uses: actions/cache@v2
         with:
           path: ~/${{ env.SWIG_DIR }}
-          key: swig-${{ matrix.os }}-v4.1.1
+          key: swig-${{ matrix.os }}-v4.5.1
 
-      - name: Install SWIG v4.1.1
+      - name: Install SWIG v4.5.1
         if: steps.cache-swig.outputs.cache-hit != 'true'
         run: |
           sudo apt install yodl
-          git clone --depth 1 --branch v4.1.1 https://github.com/swig/swig.git
+          git clone --depth 1 --branch v4.5.1 https://github.com/swig/swig.git
           cd swig
           ./autogen.sh
           ./configure --prefix=$HOME/$SWIG_DIR --with-ruby=$(which ruby) --without-alllang

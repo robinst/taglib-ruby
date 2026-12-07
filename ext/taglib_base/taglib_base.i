@@ -188,6 +188,10 @@ namespace TagLib {
 %}
 %header %{
   static void free_taglib_fileref(void *ptr) {
+    if (!ptr) {
+      return;
+    }
+
     TagLib::FileRef *fileref = (TagLib::FileRef *) ptr;
 
     TagLib::Tag *tag = fileref->tag();

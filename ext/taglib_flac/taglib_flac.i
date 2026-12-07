@@ -52,6 +52,10 @@
 %}
 %header %{
   static void free_taglib_flac_file(void *ptr) {
+    if (!ptr) {
+      return;
+    }
+
     TagLib::FLAC::File *file = (TagLib::FLAC::File *) ptr;
 
     TagLib::Tag *tag = file->tag();

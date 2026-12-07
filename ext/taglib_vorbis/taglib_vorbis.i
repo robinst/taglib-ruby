@@ -27,6 +27,10 @@
 %}
 %header %{
   static void free_taglib_vorbis_file(void *ptr) {
+    if (!ptr) {
+      return;
+    }
+
     TagLib::Ogg::Vorbis::File *file = (TagLib::Ogg::Vorbis::File *) ptr;
 
     TagLib::Ogg::XiphComment *tag = file->tag();

@@ -56,6 +56,10 @@ namespace TagLib {
 %}
 %header %{
   static void free_taglib_riff_wav_file(void *ptr) {
+    if (!ptr) {
+      return;
+    }
+
     TagLib::RIFF::WAV::File *file = (TagLib::RIFF::WAV::File *) ptr;
 
     TagLib::ID3v2::Tag *id3v2tag = file->ID3v2Tag();
