@@ -5,6 +5,12 @@ require File.join(File.dirname(__FILE__), 'helper')
 class TestID3v2Memory < Test::Unit::TestCase
   N = 1000
 
+  # Create the file in a separate method so that no reference to it
+  # remains in the caller's frame, allowing GC to collect it.
+  def id3v2_tag_without_file_reference
+    TagLib::MPEG::File.new('test/data/sample.mp3', false).id3v2_tag
+  end
+
   context 'TagLib::ID3v2' do
     setup do
       @file = TagLib::MPEG::File.new('test/data/sample.mp3', false)
@@ -40,16 +46,25 @@ class TestID3v2Memory < Test::Unit::TestCase
 
     should 'not segfault when tag is deleted along with file' do
       @file = nil
-      begin
-        N.times do
-          GC.start
-          @tag.title
+      @tag = nil
+      @apic = nil
+      # Conservative GC may keep a stale reference to a file alive, so
+      # use several files and check that at least one is collected.
+      tags = Array.new(10) { id3v2_tag_without_file_reference }
+      deleted = 0
+      N.times do
+        GC.start
+        tags.reject! do |tag|
+          tag.title
+          false
+        rescue StandardError => e
+          assert_equal 'ObjectPreviouslyDeleted', e.class.to_s
+          deleted += 1
+          true
         end
-      rescue StandardError => e
-        assert_equal 'ObjectPreviouslyDeleted', e.class.to_s
-      else
-        raise 'GC did not delete file, unsure if test was successful.'
+        break if tags.empty?
       end
+      raise 'GC did not delete file, unsure if test was successful.' if deleted.zero?
     end
 
     should 'not segfault when audio properties are deleted along with file' do
