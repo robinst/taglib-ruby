@@ -1,6 +1,7 @@
 # frozen-string-literal: true
 
 require 'rubygems'
+require 'fileutils'
 require 'test/unit'
 require 'shoulda-context'
 
